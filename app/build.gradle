@@ -1,0 +1,16 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.codex.teleprompter"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.codex.teleprompter"
+        minSdk 23
+        targetSdk 35
+        versionCode 13
+        versionName "1.0.12"
+    }
+}

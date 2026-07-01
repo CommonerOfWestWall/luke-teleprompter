@@ -1,0 +1,19 @@
+{
+  "name": "Tablet Teleprompter",
+  "short_name": "Prompter",
+  "description": "Offline tablet teleprompter with speed, mirror, text size, and focus controls.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050607",
+  "theme_color": "#101418",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

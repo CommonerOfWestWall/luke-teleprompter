@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101418">
+    <meta name="description" content="离线可用的安卓平板提词器。">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>鲁科提词器</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="control-panel" aria-label="Controls">
+        <div class="brand-row">
+          <div class="app-mark" aria-hidden="true">T</div>
+          <div>
+            <h1>鲁科提词器</h1>
+            <p>v1.0.12 / 构建 20260701-1410</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>脚本</span>
+          <textarea id="scriptInput" spellcheck="true"></textarea>
+        </label>
+
+        <label class="field compact-field">
+          <span>文档标题</span>
+          <input id="docTitle" type="text" value="提词稿">
+        </label>
+
+        <div class="button-grid">
+          <button id="importBtn" class="secondary" type="button">导入文档</button>
+          <button id="exportDocx" class="secondary" type="button">导出 Word</button>
+          <button id="loadSample" class="secondary" type="button">示例</button>
+          <button id="clearScript" class="secondary" type="button">清空</button>
+          <button id="saveScript" class="secondary" type="button">保存</button>
+          <button id="fullscreenBtn" class="secondary" type="button">全屏</button>
+        </div>
+        <input id="fileInput" type="file" accept=".doc,.docx,.txt,text/plain,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+
+        <div class="setting">
+          <label for="speedRange">速度</label>
+          <output id="speedValue">40</output>
+          <input id="speedRange" type="range" min="5" max="140" value="40">
+        </div>
+
+        <div class="setting">
+          <label for="fontRange">字号</label>
+          <output id="fontValue">56</output>
+          <input id="fontRange" type="range" min="28" max="112" value="56">
+        </div>
+
+        <div class="setting">
+          <label for="lineRange">行距</label>
+          <output id="lineValue">1.45</output>
+          <input id="lineRange" type="range" min="110" max="190" value="145">
+        </div>
+
+        <div class="setting">
+          <label for="marginRange">边距</label>
+          <output id="marginValue">12</output>
+          <input id="marginRange" type="range" min="2" max="26" value="12">
+        </div>
+
+        <div class="setting">
+          <label for="focusLineRange">提示线位置</label>
+          <output id="focusLineValue">42%</output>
+          <input id="focusLineRange" type="range" min="20" max="78" value="42">
+        </div>
+
+        <div class="toggle-list">
+          <label><input id="mirrorToggle" type="checkbox"> 反射镜像</label>
+          <label><input id="focusToggle" type="checkbox" checked> 提示线</label>
+          <label><input id="remoteToggle" type="checkbox" checked> 顶部控制条</label>
+        </div>
+
+        <div class="build-info" aria-label="版本信息">
+          <span>v1.0.12</span>
+          <span>构建 20260701-1410</span>
+          <span>com.codex.teleprompter</span>
+        </div>
+      </aside>
+
+      <main class="stage-wrap">
+        <div class="stage-toolbar" aria-label="提词控制">
+          <button id="rewindBtn" type="button" title="后退 10 秒">-10秒</button>
+          <button id="playBtn" class="primary" type="button">开始</button>
+          <button id="forwardBtn" type="button" title="前进 10 秒">+10秒</button>
+          <button id="resetBtn" type="button">回到开头</button>
+          <button id="presentSettingsBtn" type="button">调节</button>
+          <button id="stageFullscreenBtn" type="button">全屏</button>
+          <span id="statusText" class="status-pill">就绪</span>
+        </div>
+
+        <section id="stage" class="stage" aria-label="提词预览">
+          <div id="presentSettings" class="present-settings" hidden>
+            <div class="setting">
+              <label for="presentSpeedRange">速度</label>
+              <output id="presentSpeedValue">40</output>
+              <input id="presentSpeedRange" type="range" min="5" max="140" value="40">
+            </div>
+            <div class="setting">
+              <label for="presentFontRange">字号</label>
+              <output id="presentFontValue">56</output>
+              <input id="presentFontRange" type="range" min="28" max="112" value="56">
+            </div>
+            <div class="setting">
+              <label for="presentFocusLineRange">提示线位置</label>
+              <output id="presentFocusLineValue">42%</output>
+              <input id="presentFocusLineRange" type="range" min="20" max="78" value="42">
+            </div>
+          </div>
+          <div id="countdown" class="countdown" hidden></div>
+          <div id="focusGuide" class="focus-guide" aria-hidden="true"></div>
+          <article id="promptText" class="prompt-text"></article>
+        </section>
+
+        <label class="progress-wrap" aria-label="提词进度">
+          <div id="progressBar"></div>
+          <input id="progressRange" type="range" min="0" max="1000" value="0" aria-label="提词进度">
+        </label>
+      </main>
+    </div>
+
+    <script src="./jszip.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
